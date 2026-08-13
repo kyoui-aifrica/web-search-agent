@@ -23,6 +23,9 @@ async def main():
     model = ChatOpenAI(
         model="gpt-5.6-sol",
         use_responses_api=True,
+        prompt_cache_options={
+            "mode": "explicit",
+        },
     )
     tools = await client.get_tools()
     agent = create_agent(
